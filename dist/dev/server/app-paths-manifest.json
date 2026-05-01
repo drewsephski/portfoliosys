@@ -1,0 +1,6 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/page": "app/page.js",
+  "/portfolio/classic/page": "app/portfolio/classic/page.js",
+  "/portfolio/interactive/page": "app/portfolio/interactive/page.js"
+}
