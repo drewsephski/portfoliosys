@@ -37,7 +37,7 @@ export default function Footer({ className = "" }: FooterProps) {
               <span className="text-sm font-medium">GitHub</span>
             </Link>
             <Link
-              href="mailto:drew@example.com"
+              href="mailto:drewsepeczi@gmail.com"
               className="flex items-center gap-2 text-slate-500 hover:text-[#334cec] dark:text-slate-400 dark:hover:text-blue-400 transition-colors"
             >
               <Mail className="w-4 h-4" />

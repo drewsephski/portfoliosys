@@ -57,7 +57,7 @@ export function AboutSection() {
             <p className="font-mono text-[10px] text-zinc-400 uppercase tracking-widest">
               Open to full-time, freelance &amp; collaboration
             </p>
-            <BrutalButton variant="outline" href="mailto:drew@example.com" external={false} className="px-5 h-10 text-[10px]">
+            <BrutalButton variant="outline" href="mailto:drewsepeczi@gmail.com" external={false} className="px-5 h-10 text-[10px]">
               Get in touch <ArrowUpRight className="w-3.5 h-3.5" />
             </BrutalButton>
           </div>

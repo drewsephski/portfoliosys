@@ -1,40 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
-import { projects, categories } from "@/lib/data";
-
-// SVGL SVG interface
-interface SVGData {
-  id: number;
-  title: string;
-  category: string | string[];
-  route: string | { light: string; dark: string };
-  url: string;
-}
-
-// Tech logo mapping - maps our tech names to SVGL search terms
-const techSearchMap: Record<string, string> = {
-  "Next.js": "next.js",
-  "React": "react",
-  "TypeScript": "typescript",
-  "Tailwind CSS": "tailwindcss",
-  "Vite": "vite",
-  "Node.js": "node.js",
-  "Express": "express",
-  "Supabase": "supabase",
-  "MongoDB": "mongodb",
-  "n8n": "n8n",
-  "OpenAI": "openai",
-  "11 Labs": "elevenlabs",
-  "Stripe": "stripe",
-  "Neon": "neon",
-  "AI/ML": "openai",
-  "Postgres": "postgresql",
-};
+import { ArrowUpRight, X } from "lucide-react";
+import { projects, categories, getLogoUrl } from "@/lib/data";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+} from "@/components/ui/dialog";
 
 interface FeaturedProject {
   id: number;
@@ -46,41 +21,19 @@ interface FeaturedProject {
   featured?: boolean;
   techStack?: string[];
   problemSolved?: string;
+  archived?: boolean;
 }
 
-// Cache for SVG data
-const svgCache = new Map<string, SVGData>();
+interface ProjectModalProps {
+  project: FeaturedProject | null;
+  isOpen: boolean;
+  onClose: () => void;
+}
 
 function TechLogo({ tech }: { tech: string }) {
-  const searchTerm = techSearchMap[tech] || tech.toLowerCase();
-  
-  // Initialize from cache if available
-  const [svgData, setSvgData] = useState<SVGData | null>(() => {
-    return svgCache.get(searchTerm) || null;
-  });
-  const [error, setError] = useState(false);
+  const logoUrl = getLogoUrl(tech);
 
-  useEffect(() => {
-    // Skip if already cached
-    if (svgCache.has(searchTerm)) {
-      return;
-    }
-
-    // Fetch from SVGL API
-    fetch(`https://api.svgl.app?search=${encodeURIComponent(searchTerm)}`)
-      .then(res => res.json())
-      .then((data: SVGData[]) => {
-        if (data && data.length > 0) {
-          svgCache.set(searchTerm, data[0]);
-          setSvgData(data[0]);
-        } else {
-          setError(true);
-        }
-      })
-      .catch(() => setError(true));
-  }, [searchTerm]);
-
-  if (error || !svgData) {
+  if (!logoUrl) {
     return (
       <div className="flex flex-col items-center gap-1 group/tech">
         <div className="w-8 h-8 bg-zinc-100 border border-black/10 flex items-center justify-center p-1.5 transition-all duration-300 group-hover/tech:border-accent/50">
@@ -90,36 +43,146 @@ function TechLogo({ tech }: { tech: string }) {
     );
   }
 
-  // Get the SVG URL - handle both string and object (light/dark) routes
-  const svgUrl = typeof svgData.route === 'string' 
-    ? svgData.route 
-    : svgData.route.light;
-
   return (
     <div className="flex flex-col items-center gap-1 group/tech" title={tech}>
       <div className="w-8 h-8 bg-white/80 backdrop-blur-sm border border-black/10 flex items-center justify-center p-1.5 transition-all duration-300 group-hover/tech:border-accent/50">
-        <img
-          src={svgUrl}
+        <Image
+          src={logoUrl}
           alt={tech}
+          width={20}
+          height={20}
           className="w-full h-full object-contain"
           loading="lazy"
+          unoptimized
         />
       </div>
     </div>
   );
 }
 
-// Large Featured Bento Item
-function FeaturedBentoItem({ project, index }: { project: FeaturedProject; index: number }) {
+// Project Modal Component
+function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
+  if (!project) return null;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative h-full"
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto border-[3px] border-black rounded-none shadow-[8px_8px_0px_0px_#e8321a] p-0 bg-white">
+        {/* Image Header */}
+        <div className="relative h-48 md:h-64 border-b-[3px] border-black">
+          <Image
+            src={project.image}
+            alt={project.name}
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+          <div className="absolute bottom-4 left-4 right-4">
+            <div className="inline-block bg-accent text-white px-3 py-1 text-[10px] font-mono font-bold tracking-widest uppercase mb-2">
+              {project.category}
+            </div>
+            <h2 className="font-display font-black text-2xl md:text-3xl text-white uppercase tracking-tight">
+              {project.name}
+            </h2>
+          </div>
+        </div>
+
+        <div className="p-6">
+          <DialogHeader className="text-left mb-4">
+            <p className="font-mono text-[14px] text-zinc-900 leading-relaxed font-medium">
+              {project.description}
+            </p>
+          </DialogHeader>
+
+          {/* Impact Section */}
+          {project.problemSolved && (
+            <div className="bg-zinc-50 border-l-[4px] border-accent p-4 mb-6">
+              <p className="font-mono text-[13px] text-zinc-900 leading-relaxed">
+                <span className="text-accent font-black uppercase tracking-wider">Impact:</span> <span className="font-medium">{project.problemSolved}</span>
+              </p>
+            </div>
+          )}
+
+          {/* Tech Stack */}
+          {project.techStack && (
+            <div className="mb-6">
+              <h4 className="font-mono text-[10px] font-black uppercase tracking-[0.2em] text-zinc-900 mb-3">
+                Tech Stack
+              </h4>
+              <div className="flex flex-wrap gap-3">
+                {project.techStack.map((tech) => (
+                  <div
+                    key={tech}
+                    className="flex items-center gap-2 bg-white border-[2px] border-black px-3 py-2 shadow-[2px_2px_0px_0px_#0a0a0a]"
+                  >
+                    {getLogoUrl(tech) ? (
+                      <Image
+                        src={getLogoUrl(tech)!}
+                        alt={tech}
+                        width={16}
+                        height={16}
+                        className="w-4 h-4 object-contain"
+                        unoptimized
+                      />
+                    ) : (
+                      <span className="w-4 h-4 bg-zinc-200 flex items-center justify-center text-[8px] font-mono">
+                        {tech.slice(0, 2)}
+                      </span>
+                    )}
+                    <span className="font-mono text-[11px] font-bold text-zinc-900">{tech}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Archived Badge */}
+          {project.archived && (
+            <div className="bg-zinc-800 text-white px-4 py-2 mb-4 inline-block">
+              <span className="font-mono text-[10px] uppercase tracking-wider">Archived Project</span>
+            </div>
+          )}
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap gap-3">
+            {project.url && !project.archived && (
+              <Link
+                href={project.url}
+                target="_blank"
+                className="inline-flex items-center gap-2 bg-accent text-white px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.15em] border-[2px] border-black shadow-[3px_3px_0px_0px_#0a0a0a] hover:shadow-[4px_4px_0px_0px_#0a0a0a] hover:-translate-y-0.5 transition-all"
+              >
+                <span>View Live Site</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            )}
+            <button
+              onClick={onClose}
+              className="inline-flex items-center gap-2 bg-white text-black px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.15em] border-[2px] border-black shadow-[3px_3px_0px_0px_#0a0a0a] hover:shadow-[4px_4px_0px_0px_#0a0a0a] hover:-translate-y-0.5 transition-all"
+            >
+              <span>Close</span>
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// Large Featured Bento Item
+function FeaturedBentoItem({ project, onOpenModal }: { project: FeaturedProject; onOpenModal: (project: FeaturedProject) => void }) {
+  return (
+    <div 
+      className="group relative h-full cursor-pointer" 
+      onClick={() => onOpenModal(project)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === 'Enter' && onOpenModal(project)}
     >
-      <div className="h-full bg-white border-[2.5px] border-black overflow-hidden relative flex flex-col">
+      {/* Brutalist 3D shadow layers */}
+      <div className="absolute inset-0 bg-accent translate-x-2 translate-y-2 transition-transform duration-300 group-hover:translate-x-3 group-hover:translate-y-3" />
+      <div className="absolute inset-0 bg-white border-[2.5px] border-black translate-x-1 translate-y-1" />
+      
+      <div className="h-full bg-white border-[2.5px] border-black overflow-hidden relative flex flex-col transition-transform duration-300 group-hover:-translate-y-1">
         {/* Hero Image Section */}
         <div className="relative overflow-hidden flex-1 min-h-[200px]">
           <Image
@@ -142,11 +205,12 @@ function FeaturedBentoItem({ project, index }: { project: FeaturedProject; index
             <h3 className="font-display font-black text-2xl md:text-3xl leading-none tracking-tight uppercase">
               {project.name}
             </h3>
-            {project.url && (
+            {project.url && !project.archived && (
               <Link
                 href={project.url}
                 target="_blank"
                 className="text-zinc-300 hover:text-accent transition-colors duration-200"
+                onClick={(e) => e.stopPropagation()}
               >
                 <ArrowUpRight className="w-6 h-6 flex-shrink-0" />
               </Link>
@@ -175,40 +239,47 @@ function FeaturedBentoItem({ project, index }: { project: FeaturedProject; index
             </div>
           )}
 
-          {/* View Project Link */}
-          {project.url && (
-            <Link
-              href={project.url}
-              target="_blank"
-              className="inline-flex items-center gap-1.5 mt-4 text-[10px] font-mono font-bold uppercase tracking-[0.18em] hover:text-accent transition-colors duration-200 group/link"
-            >
-              <span className="relative">
-                View Project
-                <span className="absolute -bottom-px left-0 w-0 h-px bg-accent group-hover/link:w-full transition-all duration-300" />
-              </span>
-              <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-px group-hover/link:-translate-y-px transition-transform" />
-            </Link>
-          )}
+          {/* Action Row */}
+          <div className="flex items-center gap-3 mt-4">
+            {project.url && !project.archived && (
+              <Link
+                href={project.url}
+                target="_blank"
+                className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-[0.18em] hover:text-accent transition-colors duration-200 group/link"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <span>View Project</span>
+                <div className="relative w-4 h-4 overflow-hidden">
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover/link:translate-x-4 group-hover/link:-translate-y-4" />
+                  <ArrowUpRight className="w-4 h-4 absolute top-0 left-0 -translate-x-4 translate-y-4 transition-transform duration-300 group-hover/link:translate-x-0 group-hover/link:translate-y-0" />
+                </div>
+              </Link>
+            )}
+          </div>
         </div>
 
-        {/* Bottom progress bar */}
-        <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-accent group-hover:w-full transition-all duration-700 ease-out" />
+        {/* Accent corner on hover */}
+        <div className="absolute top-0 right-0 w-0 h-0 border-t-[40px] border-t-accent border-l-[40px] border-l-transparent transition-all duration-300 opacity-0 group-hover:opacity-100" />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 // Standard Bento Item
-function StandardBentoItem({ project, index }: { project: FeaturedProject; index: number }) {
+function StandardBentoItem({ project, onOpenModal }: { project: FeaturedProject; onOpenModal: (project: FeaturedProject) => void }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative h-full"
+    <div 
+      className="group relative h-full cursor-pointer" 
+      onClick={() => onOpenModal(project)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === 'Enter' && onOpenModal(project)}
     >
-      <div className="h-full bg-white border-[2.5px] border-black overflow-hidden relative flex flex-col">
+      {/* Brutalist 3D shadow layers */}
+      <div className="absolute inset-0 bg-accent translate-x-1.5 translate-y-1.5 transition-transform duration-300 group-hover:translate-x-2.5 group-hover:translate-y-2.5" />
+      <div className="absolute inset-0 bg-white border-[2.5px] border-black translate-x-0.5 translate-y-0.5" />
+      
+      <div className="h-full bg-white border-[2.5px] border-black overflow-hidden relative flex flex-col transition-transform duration-300 group-hover:-translate-y-1">
         {/* Image Section */}
         <div className="relative overflow-hidden flex-1 min-h-[140px]">
           <Image
@@ -229,42 +300,66 @@ function StandardBentoItem({ project, index }: { project: FeaturedProject; index
             <h3 className="font-display font-black text-lg leading-none tracking-tight uppercase group-hover:text-accent transition-colors duration-300">
               {project.name}
             </h3>
-            {project.url && (
-              <Link
-                href={project.url}
-                target="_blank"
-                className="text-zinc-300 hover:text-accent transition-colors duration-200"
-              >
-                <ArrowUpRight className="w-4 h-4 flex-shrink-0" />
-              </Link>
-            )}
+            <div className="flex items-center gap-1">
+              {project.url && !project.archived && (
+                <Link
+                  href={project.url}
+                  target="_blank"
+                  className="text-zinc-300 hover:text-accent transition-colors duration-200"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <ArrowUpRight className="w-4 h-4 flex-shrink-0" />
+                </Link>
+              )}
+            </div>
           </div>
           <p className="font-mono text-[11px] text-zinc-500 leading-relaxed">
             {project.description}
           </p>
         </div>
 
-        {/* Bottom progress bar */}
-        <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-accent group-hover:w-full transition-all duration-700 ease-out" />
+        {/* Accent corner on hover */}
+        <div className="absolute top-0 right-0 w-0 h-0 border-t-[32px] border-t-accent border-l-[32px] border-l-transparent transition-all duration-300 opacity-0 group-hover:opacity-100" />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export function ProjectsBento() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [visibleCount, setVisibleCount] = useState(5);
+  const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleOpenModal = (project: FeaturedProject) => {
+    setSelectedProject(project);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setTimeout(() => setSelectedProject(null), 300);
+  };
   
-  const featuredProjects = projects.filter((p) => p.featured);
+  const allFeaturedProjects = projects.filter((p) => p.featured);
   const otherProjects = projects.filter((p) => !p.featured);
+  
+  // Filter featured projects by active category (only show on "All" or matching category)
+  const featuredProjects = activeFilter === "All"
+    ? allFeaturedProjects
+    : allFeaturedProjects.filter(p => p.category === activeFilter);
   
   const filteredProjects = activeFilter === "All" 
     ? otherProjects 
     : otherProjects.filter(p => p.category === activeFilter);
+  
+  const visibleProjects = filteredProjects.slice(0, visibleCount);
+  const hasMoreProjects = visibleCount < filteredProjects.length;
 
   return (
     <section id="bento-work" className="border-b-[2.5px] border-black">
       {/* Section Header */}
-      <div className="grid lg:grid-cols-[280px_1fr] xl:grid-cols-[340px_1fr] border-b-[2.5px] border-black">
+      <div className="grid lg:grid-cols-[420px_1fr] xl:grid-cols-[480px_1fr] border-b-[2.5px] border-black">
         <div className="border-r-[2.5px] border-black p-8 lg:p-12">
           <div className="flex items-center gap-3 mb-5">
             <div className="w-4 h-[2px] bg-accent" />
@@ -279,7 +374,10 @@ export function ProjectsBento() {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActiveFilter(cat)}
+                onClick={() => {
+                setActiveFilter(cat);
+                setVisibleCount(10);
+              }}
                 className={[
                   "px-4 py-2 font-mono text-[9px] uppercase tracking-[0.18em] border-[2px] transition-all duration-120",
                   activeFilter === cat
@@ -302,42 +400,90 @@ export function ProjectsBento() {
         
         {/* Featured Item - Large (spans 2x2) */}
         {featuredProjects[0] && (
-          <div className="border-r-[2.5px] border-b-[2.5px] border-black md:col-span-2 md:row-span-2 p-4 bg-zinc-50/50">
-            <FeaturedBentoItem project={featuredProjects[0]} index={0} />
+          <div className="border-r-[2.5px] border-b-[2.5px] border-black md:col-span-1 md:row-span-2 p-4 bg-zinc-50/50">
+            <FeaturedBentoItem project={featuredProjects[0]} onOpenModal={handleOpenModal} />
           </div>
         )}
 
         {/* Second Featured - Medium Tall */}
         {featuredProjects[1] && (
           <div className="border-r-[2.5px] border-b-[2.5px] border-black md:col-span-1 md:row-span-2 p-4 bg-zinc-50/50">
-            <FeaturedBentoItem project={featuredProjects[1]} index={1} />
+            <FeaturedBentoItem project={featuredProjects[1]} onOpenModal={handleOpenModal} />
           </div>
         )}
 
         {/* Third Featured - Standard */}
         {featuredProjects[2] && (
           <div className="border-r-[2.5px] border-b-[2.5px] border-black p-4 bg-zinc-50/50">
-            <StandardBentoItem project={featuredProjects[2]} index={2} />
+            <StandardBentoItem project={featuredProjects[2]} onOpenModal={handleOpenModal} />
           </div>
         )}
 
         {/* Fourth Featured - Standard */}
         {featuredProjects[3] && (
           <div className="border-r-[2.5px] border-b-[2.5px] border-black p-4 bg-zinc-50/50">
-            <StandardBentoItem project={featuredProjects[3]} index={3} />
+            <StandardBentoItem project={featuredProjects[3]} onOpenModal={handleOpenModal} />
           </div>
         )}
 
         {/* Regular Projects - Grid Items */}
-        {filteredProjects.map((project, index) => (
-          <div 
-            key={project.id} 
-            className="border-r-[2.5px] border-b-[2.5px] border-black p-3 bg-white"
-          >
-            <StandardBentoItem project={project} index={index + 4} />
+        {visibleProjects.map((project, index) => {
+          // Skip the last project since it will be displayed as featured
+          const isLastRegularProject = index === visibleProjects.length - 1;
+          if (isLastRegularProject) return null;
+          
+          return (
+            <div 
+              key={project.id} 
+              className="border-r-[2.5px] border-b-[2.5px] border-black p-3 bg-white"
+            >
+              <StandardBentoItem project={project} onOpenModal={handleOpenModal} />
+            </div>
+          );
+        })}
+        
+        {/* Additional Featured Card - Last Regular Project */}
+        {visibleProjects.length > 0 && (
+          <div className="border-r-[2.5px] border-b-[2.5px] border-black md:col-span-1 md:row-span-2 p-4 bg-zinc-50/50">
+            <FeaturedBentoItem project={visibleProjects[visibleProjects.length - 1]} onOpenModal={handleOpenModal} />
           </div>
-        ))}
+        )}
+        
       </div>
+
+      {/* Project Modal */}
+      <ProjectModal
+        project={selectedProject}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+      />
+
+      {/* Load More Section */}
+      {hasMoreProjects && (
+        <div className="border-t-[2.5px] border-black p-8 lg:p-12 bg-zinc-50/30">
+          <div className="flex flex-col items-center gap-4">
+            <p className="font-mono text-[10px] text-zinc-500 uppercase tracking-[0.18em]">
+              Showing {visibleProjects.length} of {filteredProjects.length} projects
+            </p>
+            <button
+              onClick={() => setVisibleCount(prev => prev + 6)}
+              className="group relative"
+            >
+              {/* Brutalist shadow layers */}
+              <div className="absolute inset-0 bg-black translate-x-2 translate-y-2 transition-transform duration-200 group-hover:translate-x-3 group-hover:translate-y-3" />
+              <div className="absolute inset-0 bg-white border-[2.5px] border-black translate-x-1 translate-y-1" />
+              
+              <div className="relative bg-white border-[2.5px] border-black px-8 py-4 font-mono text-[11px] font-bold uppercase tracking-[0.2em] transition-all duration-200 group-hover:-translate-y-1 group-hover:translate-x-[-1px] flex items-center gap-3">
+                <span>Load More</span>
+                <div className="relative w-4 h-4 overflow-hidden">
+                  <ArrowUpRight className="w-4 h-4 rotate-90 transition-transform duration-300 group-hover:translate-y-4" />
+                  <ArrowUpRight className="w-4 h-4 rotate-90 absolute top-0 left-0 -translate-y-4 transition-transform duration-300 group-hover:translate-y-0" />
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

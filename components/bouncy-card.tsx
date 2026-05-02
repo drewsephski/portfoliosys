@@ -4,6 +4,7 @@ import React, { ReactNode } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { getLogoUrl } from "@/lib/data";
 
 export const BouncyCardsFeatures = () => {
   return (
@@ -27,11 +28,11 @@ export const BouncyCardsFeatures = () => {
           <div className="absolute bottom-0 left-4 right-4 top-32 translate-y-8 rounded-t-2xl bg-gradient-to-br from-slate-800 to-slate-900 p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[2deg] shadow-lg shadow-slate-900/40">
             <LogoRow 
               logos={[
-                "https://svgl.app/library/openai.svg",
-                "https://svgl.app/library/claude-ai-icon.svg",
-                "https://svgl.app/library/anthropic_black.svg",
-                "https://svgl.app/library/groq.svg"
-              ]}
+                getLogoUrl("OpenAI"),
+                getLogoUrl("Claude"),
+                getLogoUrl("Groq"),
+                getLogoUrl("Together AI")
+              ].filter(Boolean) as string[]}
             />
             <span className="block text-center font-semibold text-white mt-4">
               OpenAI, Claude, Custom Models
@@ -43,12 +44,12 @@ export const BouncyCardsFeatures = () => {
           <div className="absolute bottom-0 left-4 right-4 top-32 translate-y-8 rounded-t-2xl bg-gradient-to-br from-blue-900 to-blue-950 p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[2deg] shadow-lg shadow-blue-950/40">
             <LogoRow 
               logos={[
-                "https://svgl.app/library/react_light.svg",
-                "https://svgl.app/library/vercel.svg",
-                "https://svgl.app/library/tailwindcss.svg",
-                "https://svgl.app/library/framer.svg",
-                "https://svgl.app/library/javascript.svg"
-              ]}
+                getLogoUrl("React"),
+                getLogoUrl("Next.js"),
+                getLogoUrl("Tailwind CSS"),
+                getLogoUrl("Framer"),
+                getLogoUrl("TypeScript")
+              ].filter(Boolean) as string[]}
             />
             <span className="block text-center font-semibold text-white mt-4">
               Full-stack web development
@@ -62,11 +63,11 @@ export const BouncyCardsFeatures = () => {
           <div className="absolute bottom-0 left-4 right-4 top-32 translate-y-8 rounded-t-2xl bg-gradient-to-br from-green-900 to-green-950 p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[2deg] shadow-lg shadow-green-950/40">
             <LogoRow 
               logos={[
-                "https://svgl.app/library/nodejs.svg",
-                "https://svgl.app/library/expressjs.svg",
-                "https://svgl.app/library/postgresql.svg",
-                "https://svgl.app/library/docker.svg"
-              ]}
+                getLogoUrl("Node.js"),
+                getLogoUrl("Express"),
+                getLogoUrl("Postgres"),
+                getLogoUrl("Docker")
+              ].filter(Boolean) as string[]}
             />
             <span className="block text-center font-semibold text-white mt-4">
               APIs, Databases, DevOps
@@ -78,10 +79,10 @@ export const BouncyCardsFeatures = () => {
           <div className="absolute bottom-0 left-4 right-4 top-32 translate-y-8 rounded-t-2xl bg-gradient-to-br from-slate-900 to-slate-950 p-4 transition-transform duration-[250ms] group-hover:translate-y-4 group-hover:rotate-[2deg] shadow-lg shadow-slate-950/40">
             <LogoRow 
               logos={[
-                "https://svgl.app/library/typescript.svg",
-                "https://svgl.app/library/zod.svg",
-                "https://svgl.app/library/prisma.svg"
-              ]}
+                getLogoUrl("TypeScript"),
+                getLogoUrl("Zod"),
+                getLogoUrl("Prisma")
+              ].filter(Boolean) as string[]}
             />
             <span className="block text-center font-semibold text-white mt-4">
               Type-safe development

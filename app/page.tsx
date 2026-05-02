@@ -2,6 +2,8 @@
 
 import Link from "next/link"
 import { motion } from "framer-motion"
+import { FiMousePointer } from "react-icons/fi"
+import MouseImageTrail from "@/components/mouse-image-trail";
 
 // SVGL-style icons
 const ArrowIcon = ({ className, style }: { className?: string; style?: React.CSSProperties }) => (
@@ -68,7 +70,7 @@ export default function LandingPage() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-lg text-[#5a5248] max-w-xl mb-16"
         >
-          Full-stack developer building digital products with bold design and fluid motion.
+          Full-stack developer building digital products.
         </motion.p>
 
         {/* Portfolio Links */}
@@ -86,14 +88,53 @@ export default function LandingPage() {
             >
               <div className="flex items-start justify-between mb-3">
                 <h2 className="font-display font-bold text-xl">{portfolio.title}</h2>
-                <ArrowIcon 
-                  className="w-5 h-5 text-[#c45c26] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" 
+                <ArrowIcon
+                  className="w-5 h-5 text-[#c45c26] transition-all duration-500 ease-out-quart group-hover:translate-x-3 group-hover:-translate-y-3 group-hover:scale-125"
                 />
               </div>
               <p className="text-sm text-[#5a5248]">{portfolio.description}</p>
             </Link>
           ))}
         </motion.div>
+
+        <div className="mt-12">
+          <MouseImageTrail 
+            images={[
+              "/projects/andrewsautomations.png",
+              "/projects/astra.png",
+              "/projects/bento.png",
+              "/projects/clean-fluid.png",
+              "/projects/cypher.png",
+              "/projects/ez.png",
+              "/projects/getcracked.png",
+              "/projects/homeowner.png",
+              "/projects/linkify.png",
+              "/projects/neon-genz.png",
+              "/projects/phoenixdesign.png",
+              "/projects/recruit-box.png",
+              "/projects/red-noir.png",
+              "/projects/roastmyui.png",
+              "/projects/shipspree-dark.png",
+              "/projects/shipspree-light.png",
+              "/projects/slot-flow.png",
+              "/projects/slotflow.png",
+              "/projects/ufc.png",
+              "/projects/voxflow.png",
+              "/projects/promptsh.png",
+              "/projects/betterauth.png",
+              "/projects/aisdk.png",
+            ]}
+            renderImageBuffer={125}
+            rotationRange={22}
+          >
+            <section className="grid h-[30vh] w-full place-content-center bg-transparent">
+              <p className="flex items-center gap-2 text-2xl font-bold uppercase">
+                <FiMousePointer />
+                <span>Hover to explore projects</span>
+              </p>
+            </section>
+          </MouseImageTrail>
+        </div>
       </main>
 
       {/* Footer */}

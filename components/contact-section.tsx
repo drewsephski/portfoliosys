@@ -24,7 +24,7 @@ export function ContactSection() {
 
           <div className="space-y-3 max-w-md mb-10">
             {[
-              { label: "Email",     value: "drew@example.com",   href: "mailto:drew@example.com",              ext: false },
+              { label: "Email",     value: "drewsepeczi@gmail.com",   href: "mailto:drewsepeczi@gmail.com",              ext: false },
               { label: "GitHub",    value: "@drewsephski",        href: "https://github.com/drewsephski",       ext: true  },
               { label: "Instagram", value: "@drew.sepeczi",       href: "https://instagram.com/drew.sepeczi",   ext: true  },
             ].map((item) => (
@@ -43,7 +43,7 @@ export function ContactSection() {
             ))}
           </div>
 
-          <BrutalButton variant="primary" href="mailto:drew@example.com" external={false} className="px-10 h-14 text-[13px]">
+          <BrutalButton variant="primary" href="mailto:drewsepeczi@gmail.com" external={false} className="px-10 h-14 text-[13px]">
             Start a Project
             <ArrowRight className="w-5 h-5" />
           </BrutalButton>

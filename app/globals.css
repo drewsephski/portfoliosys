@@ -1,21 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500;700&display=swap');
 
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* ── Google Fonts ─────────────────────────────────────────────────────────── */
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    /* ── Font Families ──────────────────────────────────────── */
     --font-display: "Syne", sans-serif;
     --font-mono:    "IBM Plex Mono", monospace;
     --font-sans:    "IBM Plex Mono", monospace;
     --font-heading: "Syne", sans-serif;
 
-    /* ── Sidebar tokens (unchanged) ─────────────────────────── */
     --color-sidebar-ring:               var(--sidebar-ring);
     --color-sidebar-border:             var(--sidebar-border);
     --color-sidebar-accent-foreground:  var(--sidebar-accent-foreground);
@@ -25,14 +21,12 @@
     --color-sidebar-foreground:         var(--sidebar-foreground);
     --color-sidebar:                    var(--sidebar);
 
-    /* ── Chart tokens ───────────────────────────────────────── */
     --color-chart-5: var(--chart-5);
     --color-chart-4: var(--chart-4);
     --color-chart-3: var(--chart-3);
     --color-chart-2: var(--chart-2);
     --color-chart-1: var(--chart-1);
 
-    /* ── Core color tokens ──────────────────────────────────── */
     --color-ring:                 var(--ring);
     --color-input:                var(--input);
     --color-border:               var(--border);
@@ -52,7 +46,7 @@
     --color-foreground:           var(--foreground);
     --color-background:           var(--background);
 
-    /* ── Radius: zero — pure brutalist ─────────────────────── */
+    /* Zero radius — pure brutalist */
     --radius-sm:  0rem;
     --radius-md:  0rem;
     --radius-lg:  0rem;
@@ -61,20 +55,18 @@
     --radius-3xl: 0rem;
     --radius-4xl: 0rem;
 
-    /* ── Editorial Typography Scale ─────────────────────────── */
     --text-display:  clamp(3.5rem, 10vw, 8rem);
     --text-headline: clamp(2rem,   5vw,  4rem);
     --text-subhead:  clamp(1.25rem, 2.5vw, 1.75rem);
     --text-body:     clamp(0.875rem, 1.1vw, 1rem);
     --text-small:    clamp(0.7rem,  0.9vw, 0.8rem);
 
-    /* ── Easing ─────────────────────────────────────────────── */
     --ease-out-expo:      cubic-bezier(0.16, 1, 0.3, 1);
     --ease-out-quart:     cubic-bezier(0.25, 1, 0.5, 1);
     --ease-in-out-quart:  cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* ── Light Theme: Pure B&W + Vermillion Accent ──────────────────────────────── */
+/* ── Light Theme ──────────────────────────────────────────────────────────── */
 :root {
     --background:          #ffffff;
     --foreground:          #0a0a0a;
@@ -82,42 +74,33 @@
     --card-foreground:     #0a0a0a;
     --popover:             #ffffff;
     --popover-foreground:  #0a0a0a;
-
-    /* Primary = black */
     --primary:             #0a0a0a;
     --primary-foreground:  #ffffff;
-
-    /* Secondary = near-white */
     --secondary:           #f5f5f5;
     --secondary-foreground:#0a0a0a;
-
-    /* Muted */
     --muted:               #f0f0f0;
     --muted-foreground:    #737373;
 
-    /* Accent = electric vermillion */
-    --accent:              #e8321a;
+    /* ── HOT accent: pure aggressive red ── */
+    --accent:              #FF2D00;
     --accent-foreground:   #ffffff;
 
-    /* Secondary Accent = electric blue */
-    --accent-secondary:    #0066FF;
-    --accent-secondary-foreground: #ffffff;
+    /* ── Secondary accent: electric yellow — contrast-safe on black ── */
+    --accent-secondary:    #FFE500;
+    --accent-secondary-foreground: #0a0a0a;
 
-    --destructive:         #e8321a;
+    --destructive:         #FF2D00;
     --border:              #0a0a0a;
     --input:               #e5e5e5;
-    --ring:                #e8321a;
+    --ring:                #FF2D00;
+    --radius:              0rem;
 
-    --radius: 0rem;
-
-    /* Charts */
     --chart-1: #0a0a0a;
-    --chart-2: #e8321a;
+    --chart-2: #FF2D00;
     --chart-3: #737373;
     --chart-4: #d4d4d4;
     --chart-5: #f5f5f5;
 
-    /* Sidebar */
     --sidebar:                    #f5f5f5;
     --sidebar-foreground:         #0a0a0a;
     --sidebar-primary:            #0a0a0a;
@@ -125,10 +108,19 @@
     --sidebar-accent:             #f0f0f0;
     --sidebar-accent-foreground:  #0a0a0a;
     --sidebar-border:             #e5e5e5;
-    --sidebar-ring:               #e8321a;
+    --sidebar-ring:               #FF2D00;
+
+    /* Brutalist shadow system — hard offset, no blur */
+    --shadow-brutal-sm:  2px 2px 0px 0px #0a0a0a;
+    --shadow-brutal-md:  4px 4px 0px 0px #0a0a0a;
+    --shadow-brutal-lg:  6px 6px 0px 0px #0a0a0a;
+    --shadow-brutal-xl:  8px 8px 0px 0px #0a0a0a;
+    --shadow-brutal-accent-sm: 2px 2px 0px 0px #FF2D00;
+    --shadow-brutal-accent-md: 4px 4px 0px 0px #FF2D00;
+    --shadow-brutal-accent-lg: 6px 6px 0px 0px #FF2D00;
 }
 
-/* ── Dark Theme (keep for compatibility) ────────────────────────────────────── */
+/* ── Dark Theme ───────────────────────────────────────────────────────────── */
 .dark {
     --background:          #080808;
     --foreground:          #f5f5f5;
@@ -142,17 +134,12 @@
     --secondary-foreground:#f5f5f5;
     --muted:               #1a1a1a;
     --muted-foreground:    #737373;
-    --accent:              #e8321a;
+    --accent:              #FF2D00;
     --accent-foreground:   #ffffff;
-    --destructive:         #e8321a;
+    --destructive:         #FF2D00;
     --border:              #262626;
     --input:               #262626;
-    --ring:                #e8321a;
-    --chart-1: #f5f5f5;
-    --chart-2: #e8321a;
-    --chart-3: #737373;
-    --chart-4: #404040;
-    --chart-5: #1a1a1a;
+    --ring:                #FF2D00;
     --sidebar:                    #111111;
     --sidebar-foreground:         #f5f5f5;
     --sidebar-primary:            #f5f5f5;
@@ -160,10 +147,10 @@
     --sidebar-accent:             #1a1a1a;
     --sidebar-accent-foreground:  #f5f5f5;
     --sidebar-border:             #262626;
-    --sidebar-ring:               #e8321a;
+    --sidebar-ring:               #FF2D00;
 }
 
-/* ── Base Styles ─────────────────────────────────────────────────────────────── */
+/* ── Base ─────────────────────────────────────────────────────────────────── */
 @layer base {
     * {
         @apply border-border outline-ring/50;
@@ -175,9 +162,7 @@
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
     }
-    html {
-        scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
     ::selection {
         background: var(--accent);
         color: #ffffff;
@@ -187,17 +172,19 @@
     }
 }
 
-/* ── Utility Classes ─────────────────────────────────────────────────────────── */
+/* ── Utilities ────────────────────────────────────────────────────────────── */
 @layer utilities {
     .font-display { font-family: "Syne", sans-serif; }
     .font-mono    { font-family: "IBM Plex Mono", monospace; }
 
-    /* Accent color shorthand */
-    .text-accent  { color: var(--accent); }
-    .bg-accent    { background-color: var(--accent); }
-    .border-accent{ border-color: var(--accent); }
+    .text-accent   { color: var(--accent); }
+    .bg-accent     { background-color: var(--accent); }
+    .border-accent { border-color: var(--accent); }
 
-    /* Typography */
+    .text-accent-secondary   { color: var(--accent-secondary); }
+    .bg-accent-secondary     { background-color: var(--accent-secondary); }
+    .border-accent-secondary { border-color: var(--accent-secondary); }
+
     .text-display {
         font-size: var(--text-display);
         line-height: 0.88;
@@ -212,16 +199,17 @@
         font-weight: 700;
         font-family: "Syne", sans-serif;
     }
-    .text-subhead {
-        font-size: var(--text-subhead);
-        line-height: 1.3;
-        font-weight: 500;
-    }
-    .text-body  { font-size: var(--text-body);  line-height: 1.65; }
-    .text-small { font-size: var(--text-small); line-height: 1.5; }
+
+    /* ── Brutalist button shadows ── */
+    .shadow-brutal-sm     { box-shadow: var(--shadow-brutal-sm); }
+    .shadow-brutal-md     { box-shadow: var(--shadow-brutal-md); }
+    .shadow-brutal-lg     { box-shadow: var(--shadow-brutal-lg); }
+    .shadow-brutal-xl     { box-shadow: var(--shadow-brutal-xl); }
+    .shadow-brutal-accent { box-shadow: var(--shadow-brutal-accent-md); }
+    .shadow-brutal-accent-lg { box-shadow: var(--shadow-brutal-accent-lg); }
 }
 
-/* ── Ticker Animation ────────────────────────────────────────────────────────── */
+/* ── Ticker ───────────────────────────────────────────────────────────────── */
 .ticker-track {
     animation: ticker 30s linear infinite;
     will-change: transform;
@@ -231,9 +219,9 @@
     to   { transform: translateX(-50%); }
 }
 
-/* ── Marquee (skills bar) ────────────────────────────────────────────────────── */
+/* ── Marquee ──────────────────────────────────────────────────────────────── */
 .marquee-track {
-    animation: marquee 20s linear infinite;
+    animation: marquee 18s linear infinite;
     will-change: transform;
 }
 @keyframes marquee {
@@ -241,26 +229,16 @@
     to   { transform: translateX(-50%); }
 }
 
-/* ── Scroll bar indicator ────────────────────────────────────────────────────── */
+/* ── Scroll indicator ─────────────────────────────────────────────────────── */
 @keyframes scroll-bar {
     0%   { transform: translateY(-100%); opacity: 1; }
     80%  { transform: translateY(250%);  opacity: 1; }
     81%  { opacity: 0; }
     100% { transform: translateY(-100%); opacity: 0; }
 }
-.animate-scroll-bar {
-    animation: scroll-bar 2s ease-in-out infinite;
-}
+.animate-scroll-bar { animation: scroll-bar 2s ease-in-out infinite; }
 
-/* ── Scroll bar (hero) ────────────────────────────────────────────────────────── */
-@keyframes scrollBar {
-    0%   { transform: translateY(-100%); opacity: 1; }
-    80%  { transform: translateY(250%);  opacity: 1; }
-    81%  { opacity: 0; }
-    100% { transform: translateY(-100%); opacity: 0; }
-}
-
-/* ── Project card fade-in ────────────────────────────────────────────────────── */
+/* ── Card appear ──────────────────────────────────────────────────────────── */
 .project-card {
     animation: card-appear 0.4s ease-out both;
 }
@@ -269,7 +247,7 @@
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Stagger delays ──────────────────────────────────────────────────────────── */
+/* ── Stagger delays ───────────────────────────────────────────────────────── */
 .stagger-1 { animation-delay: 0.05s; }
 .stagger-2 { animation-delay: 0.10s; }
 .stagger-3 { animation-delay: 0.15s; }
@@ -277,72 +255,186 @@
 .stagger-5 { animation-delay: 0.25s; }
 .stagger-6 { animation-delay: 0.30s; }
 
-/* ── Hover lift (subtle) ─────────────────────────────────────────────────────── */
-.hover-lift {
-    transition: transform 0.3s var(--ease-out-quart), box-shadow 0.3s var(--ease-out-quart);
-}
-.hover-lift:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-}
-
-/* ── Noise Texture ─────────────────────────────────────────────────────────── */
+/* ── Noise overlay ────────────────────────────────────────────────────────── */
 .noise-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     pointer-events: none;
     z-index: 9999;
-    opacity: 0.07;
+    opacity: 0.05;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* ── Secondary Accent Utilities ─────────────────────────────────────────────── */
-.text-accent-secondary { color: var(--accent-secondary); }
-.bg-accent-secondary { background-color: var(--accent-secondary); }
-.border-accent-secondary { border-color: var(--accent-secondary); }
-
-/* ── Custom easing utilities ────────────────────────────────────────────────── */
-.ease-out-expo {
-    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+/* ── Glitch animation (hero name) ────────────────────────────────────────── */
+@keyframes glitch-clip-1 {
+    0%, 90%, 100% { clip-path: inset(0 0 100% 0); transform: translateX(0); }
+    92%            { clip-path: inset(10% 0 60% 0); transform: translateX(-4px); }
+    94%            { clip-path: inset(50% 0 20% 0); transform: translateX(4px); }
+    96%            { clip-path: inset(30% 0 40% 0); transform: translateX(-2px); }
+    98%            { clip-path: inset(70% 0 5%  0); transform: translateX(3px); }
 }
-.ease-out-quart {
-    transition-timing-function: cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* ── Stagger animation for filter transitions ──────────────────────────────── */
-.filter-transition {
-    animation: filter-fade 0.3s ease-out;
-}
-@keyframes filter-fade {
-    from { opacity: 0; transform: scale(0.98); }
-    to { opacity: 1; transform: scale(1); }
+@keyframes glitch-clip-2 {
+    0%, 90%, 100% { clip-path: inset(0 0 100% 0); transform: translateX(0); }
+    91%            { clip-path: inset(60% 0 10% 0); transform: translateX(4px); }
+    93%            { clip-path: inset(20% 0 50% 0); transform: translateX(-4px); }
+    95%            { clip-path: inset(80% 0 5%  0); transform: translateX(2px); }
+    97%            { clip-path: inset(5%  0 80% 0); transform: translateX(-3px); }
 }
 
-/* ── Brutalist Bento Grid Styles ──────────────────────────────── */
-.brutalist-container {
-    width: 100%;
-    min-height: 100vh;
-    background: var(--background);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.glitch-parent { position: relative; }
+.glitch-parent::before,
+.glitch-parent::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    font-family: inherit;
+    font-weight: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+}
+.glitch-parent::before {
+    color: #FF2D00;
+    animation: glitch-clip-1 8s steps(1) infinite;
+}
+.glitch-parent::after {
+    color: #FFE500;
+    animation: glitch-clip-2 8s steps(1) infinite;
+    animation-delay: 0.05s;
+}
+
+/* ── Stamp rotation ───────────────────────────────────────────────────────── */
+@keyframes stamp-pulse {
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    50%       { transform: rotate(-8deg) scale(1.04); }
+}
+.stamp-animate { animation: stamp-pulse 3s ease-in-out infinite; }
+
+/* ── Brutalist button press ───────────────────────────────────────────────── */
+.btn-brutal {
     position: relative;
-}
-
-.brutalist-scope {
-    all: initial;
-}
-
-.brutalist-title {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
+    border: 2.5px solid #0a0a0a;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: transform 80ms ease, box-shadow 80ms ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+/* Primary: black fill, white text, accent shadow */
+.btn-brutal-primary {
+    background: #0a0a0a;
+    color: #ffffff;
+    box-shadow: 5px 5px 0px 0px #FF2D00;
+}
+.btn-brutal-primary:hover {
+    background: #FF2D00;
+    color: #ffffff;
+    box-shadow: 5px 5px 0px 0px #0a0a0a;
+}
+.btn-brutal-primary:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px 0px #FF2D00;
+}
+/* Secondary: white fill, black text, black shadow */
+.btn-brutal-secondary {
+    background: #ffffff;
+    color: #0a0a0a;
+    box-shadow: 5px 5px 0px 0px #0a0a0a;
+}
+.btn-brutal-secondary:hover {
+    background: #0a0a0a;
+    color: #ffffff;
+    box-shadow: 5px 5px 0px 0px #FF2D00;
+}
+.btn-brutal-secondary:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px 0px #0a0a0a;
+}
+/* Yellow accent: for standout CTA */
+.btn-brutal-yellow {
+    background: #FFE500;
+    color: #0a0a0a;
+    border-color: #0a0a0a;
+    box-shadow: 5px 5px 0px 0px #0a0a0a;
+}
+.btn-brutal-yellow:hover {
+    background: #0a0a0a;
+    color: #FFE500;
+    box-shadow: 5px 5px 0px 0px #FFE500;
+}
+.btn-brutal-yellow:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0px 0px #0a0a0a;
 }
 
+/* ── Filter button ────────────────────────────────────────────────────────── */
+.filter-btn {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border: 2px solid #0a0a0a;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: transform 80ms ease, box-shadow 80ms ease, background 120ms ease, color 120ms ease;
+    background: #ffffff;
+    color: #737373;
+    box-shadow: 3px 3px 0px 0px #e5e5e5;
+}
+.filter-btn:hover {
+    background: #0a0a0a;
+    color: #ffffff;
+    box-shadow: 3px 3px 0px 0px #FF2D00;
+    transform: translate(-1px, -1px);
+}
+.filter-btn.active {
+    background: #0a0a0a;
+    color: #ffffff;
+    box-shadow: 4px 4px 0px 0px #FF2D00;
+}
+.filter-btn.active:hover {
+    background: #FF2D00;
+    color: #ffffff;
+    box-shadow: 4px 4px 0px 0px #0a0a0a;
+}
+.filter-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px #0a0a0a;
+}
+
+/* ── Bento card hover — high contrast ────────────────────────────────────── */
+.bento-card-hover {
+    transition: transform 0.25s var(--ease-out-quart);
+}
+.bento-card-hover:hover { transform: translateY(-2px); }
+
+/* ── Stats counter pulse ──────────────────────────────────────────────────── */
+@keyframes stat-pop {
+    0%   { transform: scale(0.92); opacity: 0; }
+    60%  { transform: scale(1.05); }
+    100% { transform: scale(1);    opacity: 1; }
+}
+.stat-pop { animation: stat-pop 0.5s var(--ease-out-expo) both; }
+
+/* ── Filter transition ────────────────────────────────────────────────────── */
+.filter-transition { animation: filter-fade 0.25s ease-out; }
+@keyframes filter-fade {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── Bento grid CSS ───────────────────────────────────────────────────────── */
 .bento-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -352,14 +444,12 @@
     max-width: 1200px;
     padding: 1rem;
 }
-
 @media (max-width: 1024px) {
     .bento-grid {
         grid-template-columns: repeat(2, 1fr);
         grid-template-rows: auto;
     }
 }
-
 @media (max-width: 640px) {
     .bento-grid {
         grid-template-columns: 1fr;
@@ -372,90 +462,58 @@
     border: 2.5px solid black;
     position: relative;
     overflow: hidden;
-    transition: transform 0.3s var(--ease-out-quart), box-shadow 0.3s var(--ease-out-quart);
+    transition: transform 0.25s var(--ease-out-quart), box-shadow 0.25s var(--ease-out-quart);
 }
-
-.bento-item::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    pointer-events: none;
-    z-index: 1;
-}
-
 .bento-item:hover {
     transform: translateY(-2px);
     box-shadow: 6px 6px 0px 0px #0a0a0a;
 }
 
-.bento-item .content-wrapper {
-    padding: 1.5rem;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.bento-item .content-wrapper h2 {
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 1.25rem;
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.5rem;
-}
-
-.bento-item .content-wrapper p {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: #737373;
-    line-height: 1.5;
-}
-
-/* Bento Grid Item Sizing Classes */
-.bento-item.item-1 {
-    grid-column: span 2;
-    grid-row: span 2;
-}
-
-.bento-item.item-2 {
-    grid-column: span 1;
-    grid-row: span 2;
-}
-
-.bento-item.item-3,
-.bento-item.item-4 {
-    grid-column: span 1;
-    grid-row: span 1;
-}
-
-.bento-item.item-5 {
-    grid-column: span 2;
-    grid-row: span 1;
-}
+/* Sizing */
+.bento-item.item-1 { grid-column: span 2; grid-row: span 2; }
+.bento-item.item-2 { grid-column: span 1; grid-row: span 2; }
+.bento-item.item-3, .bento-item.item-4 { grid-column: span 1; grid-row: span 1; }
+.bento-item.item-5 { grid-column: span 2; grid-row: span 1; }
 
 @media (max-width: 1024px) {
     .bento-item.item-1,
     .bento-item.item-2,
-    .bento-item.item-5 {
-        grid-column: span 2;
-        grid-row: span 1;
-    }
-    
+    .bento-item.item-5 { grid-column: span 2; grid-row: span 1; }
     .bento-item.item-3,
-    .bento-item.item-4 {
-        grid-column: span 1;
-        grid-row: span 1;
-    }
+    .bento-item.item-4 { grid-column: span 1; grid-row: span 1; }
 }
-
 @media (max-width: 640px) {
     .bento-item.item-1,
     .bento-item.item-2,
     .bento-item.item-3,
     .bento-item.item-4,
-    .bento-item.item-5 {
-        grid-column: span 1;
-        grid-row: span 1;
-    }
+    .bento-item.item-5 { grid-column: span 1; grid-row: span 1; }
+}
+
+/* ── Shadcn / theme tokens ────────────────────────────────────────────────── */
+@theme {
+  --font-head: var(--font-head);
+  --font-sans: var(--font-sans);
+  --radius: var(--radius);
+  --shadow-xs:  1px 1px 0 0 var(--border);
+  --shadow-sm:  2px 2px 0 0 var(--border);
+  --shadow:     3px 3px 0 0 var(--border);
+  --shadow-md:  4px 4px 0 0 var(--border);
+  --shadow-lg:  6px 6px 0 0 var(--border);
+  --shadow-xl:  10px 10px 0 1px var(--border);
+  --shadow-2xl: 16px 16px 0 1px var(--border);
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-border:               var(--border);
 }

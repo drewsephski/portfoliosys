@@ -10,7 +10,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 export default function Hero() {
   const roles = ['Developer', 'Designer', 'Builder']
   const [mounted, setMounted] = useState(false)
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const [, setCurrentIndex] = useState(0)
   const containerRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -53,23 +53,6 @@ export default function Hero() {
     })
   }
 
-  const lastNameVariants = {
-    hidden: { 
-      y: 80, 
-      opacity: 0,
-      scale: 0.8
-    },
-    visible: (i: number) => ({
-      y: 0,
-      opacity: 1,
-      scale: 1,
-      transition: {
-        delay: 0.4 + i * 0.06,
-        duration: 0.5,
-        ease: "easeOut" as const
-      }
-    })
-  }
   const stats = [
     { value: '20+', label: 'Products', sub: 'shipped' },
     { value: '5+', label: 'Years', sub: 'experience' },
@@ -104,7 +87,7 @@ export default function Hero() {
 
         <div className="flex-1 grid lg:grid-cols-[2fr_auto_1fr]">
 
-          <div className="relative flex flex-col justify-between p-8 lg:p-14 xl:p-16 border-r-[2.5px] border-black overflow-hidden">
+          <div className="relative flex flex-col justify-between p-8 lg:p-14 xl:p-16 border-r-[2.5px] border-black overflow-hidden min-w-0">
 
             <div
               aria-hidden
@@ -140,19 +123,19 @@ export default function Hero() {
 
             <motion.div
               ref={containerRef}
-              className="relative z-10 my-6"
-              style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
+              className="relative z-10 my-4 w-full min-w-0"
+              style={{ y: heroY, scale: heroScale, opacity: heroOpacity, containerType: 'inline-size' }}
             >
               {/* DREW — kinetic typography with individual letter animation */}
-              <div className="relative perspective-1000">
+              <div className="relative w-full min-w-0">
                 {/* Ghost layer with offset */}
                 <motion.div
-                  className="font-display font-black leading-[0.83] uppercase tracking-[-0.045em] absolute top-0 left-0 pointer-events-none select-none"
+                  className="font-display font-black leading-[0.85] uppercase tracking-[-0.02em] absolute top-0 left-0 pointer-events-none select-none whitespace-nowrap"
                   style={{
-                    fontSize: "clamp(3.75rem, 10vw, 8.5rem)",
-                    WebkitTextStroke: "2.5px #0a0a0a",
+                    fontSize: 'clamp(1.5rem, 15cqi, 3.5rem)',
+                    WebkitTextStroke: "2px #0a0a0a",
                     color: "transparent",
-                    transform: "translate(4px, 4px)",
+                    transform: "translate(3px, 3px)",
                     opacity: 0.2,
                   }}
                   initial={{ opacity: 0, x: -10 }}
@@ -176,10 +159,10 @@ export default function Hero() {
                 
                 {/* Main DREW with letter-by-letter reveal */}
                 <div
-                  className="font-display font-black leading-[0.83] uppercase tracking-[-0.045em] flex"
+                  className="font-display font-black leading-[0.85] uppercase tracking-[-0.02em] flex whitespace-nowrap"
                   style={{
-                    fontSize: "clamp(3.75rem, 10vw, 8.5rem)",
-                    WebkitTextStroke: "2.5px #0a0a0a",
+                    fontSize: 'clamp(1.5rem, 15cqi, 3.5rem)',
+                    WebkitTextStroke: "2px #0a0a0a",
                     color: "transparent",
                   }}
                 >
@@ -206,119 +189,6 @@ export default function Hero() {
                     </motion.span>
                   ))}
                 </div>
-              </div>
-              
-              {/* SEPECZI — solid accent with staggered letter animation */}
-              <div className="relative">
-                <div
-                  className="font-display font-black leading-[0.83] uppercase tracking-[-0.045em] text-accent flex"
-                  style={{ fontSize: "clamp(3.75rem, 10vw, 8.5rem)" }}
-                >
-                  {"SEPECZI".split("").map((letter, i) => (
-                    <motion.span
-                      key={i}
-                      custom={i}
-                      initial="hidden"
-                      animate={mounted ? "visible" : "hidden"}
-                      variants={lastNameVariants}
-                      className="inline-block origin-center"
-                      whileHover={{ 
-                        y: -8,
-                        scale: 1.05,
-                        transition: { duration: 0.15, ease: "easeOut" }
-                      }}
-                    >
-                      {letter}
-                    </motion.span>
-                  ))}
-                </div>
-                
-                {/* Animated underline with secondary accent */}
-                <motion.div
-                  className="absolute -bottom-2 left-0 h-[4px]"
-                  style={{
-                    background: "linear-gradient(90deg, #e8321a 0%, #0066FF 100%)",
-                  }}
-                  initial={{ width: "0%" }}
-                  animate={mounted ? { width: "100%" } : {}}
-                  transition={{ 
-                    duration: 1, 
-                    delay: 0.8,
-                    ease: [0.16, 1, 0.3, 1] as const
-                  }}
-                />
-                
-                {/* Secondary accent underline offset */}
-                <motion.div
-                  className="absolute -bottom-1 left-4 h-[2px] bg-accent-secondary"
-                  initial={{ width: "0%", opacity: 0 }}
-                  animate={mounted ? { width: "60%", opacity: 0.6 } : {}}
-                  transition={{ 
-                    duration: 0.8, 
-                    delay: 1.2,
-                    ease: [0.16, 1, 0.3, 1] as const
-                  }}
-                />
-              </div>
-
-              {/* Accent rule + secondary rule with animated expansion */}
-              <div className="mt-6 flex items-center gap-3">
-                <motion.div
-                  className="h-[3px] bg-accent"
-                  initial={{ width: 0 }}
-                  animate={mounted ? { width: "3.5rem" } : {}}
-                  transition={{ duration: 0.6, delay: 1, ease: [0.16, 1, 0.3, 1] as const }}
-                />
-                <motion.div
-                  className="h-[3px] bg-accent-secondary"
-                  initial={{ width: 0 }}
-                  animate={mounted ? { width: "1.5rem" } : {}}
-                  transition={{ duration: 0.6, delay: 1.1, ease: [0.16, 1, 0.3, 1] as const }}
-                />
-                <motion.div
-                  className="h-[3px] bg-black/10"
-                  initial={{ width: 0 }}
-                  animate={mounted ? { width: "0.75rem" } : {}}
-                  transition={{ duration: 0.6, delay: 1.2, ease: [0.16, 1, 0.3, 1] as const }}
-                />
-              </div>
-            </motion.div>
-
-            <div
-              className="relative z-10 space-y-7"
-              style={{
-                transition: "all 0.7s cubic-bezier(0.16,1,0.3,1) 360ms",
-                opacity: mounted ? 1 : 0,
-                transform: mounted ? "translateY(0)" : "translateY(14px)",
-              }}
-            >
-              {/* Role chips with animated cycling and secondary accent */}
-              <div className="flex flex-wrap gap-2">
-                {roles.map((r, i) => (
-                  <motion.span
-                    key={r}
-                    className={`font-mono text-[9px] tracking-[0.15em] uppercase border px-2.5 py-1 transition-all duration-300 cursor-default ${
-                      i === currentIndex
-                        ? i === 1 
-                          ? "border-accent-secondary bg-accent-secondary/5 text-accent-secondary"
-                          : "border-accent bg-accent/5 text-accent"
-                        : "border-zinc-200 text-zinc-400 hover:border-zinc-300"
-                    }`}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={mounted ? { opacity: 1, y: 0 } : {}}
-                    transition={{ 
-                      duration: 0.5, 
-                      delay: 0.4 + i * 0.08,
-                      ease: [0.16, 1, 0.3, 1] as const
-                    }}
-                    whileHover={{ 
-                      scale: 1.05,
-                      transition: { duration: 0.15 }
-                    }}
-                  >
-                    {r}
-                  </motion.span>
-                ))}
               </div>
 
               {/* Tagline with animated word highlights */}
@@ -374,7 +244,7 @@ export default function Hero() {
               </div>
 
               <Link
-                href="mailto:drew@example.com"
+                href="mailto:drewsepeczi@gmail.com"
                 className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-widest text-zinc-400 hover:text-accent transition-colors duration-200 group/em"
                 style={{
                   opacity: mounted ? 1 : 0,
@@ -383,9 +253,9 @@ export default function Hero() {
                 }}
               >
                 <span className="w-5 h-px bg-current transition-all duration-300 group-hover/em:w-8" />
-                drew@example.com
+                drewsepeczi@gmail.com
               </Link>
-            </div>
+            </motion.div>
           </div>
 
           <motion.div

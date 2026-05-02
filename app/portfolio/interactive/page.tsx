@@ -18,7 +18,7 @@ export default function InteractivePortfolio() {
       <div className="absolute inset-0 z-0 h-full w-full bg-gradient-to-t from-white from-0% to-transparent to-60% dark:from-[#050505]"></div>
 
       {/* SVG blur texture effect from hero */}
-      <div className="pointer-events-none absolute inset-0 flex w-screen justify-end mask-[radial-gradient(transparent_5%,white)]">
+      <div className="pointer-events-none absolute inset-0 flex w-full justify-end mask-[radial-gradient(transparent_5%,white)]">
         <svg
           width="1512"
           height="1714"
@@ -119,6 +119,9 @@ export default function InteractivePortfolio() {
             "/projects/slotflow.png",
             "/projects/ufc.png",
             "/projects/voxflow.png",
+            "/projects/promptsh.png",
+            "/projects/betterauth.png",
+            "/projects/aisdk.png",
           ]}
         >
           <section className="grid h-[50vh] w-full place-content-center bg-neutral-950">

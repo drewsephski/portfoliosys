@@ -4,25 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Star, Zap } from "lucide-react"
 import { motion } from "framer-motion"
-import { projects } from "@/lib/data"
-
-// Tech logo mapping to SVGL API
-const techLogos: Record<string, string> = {
-  "Next.js": "next.js",
-  "React": "react",
-  "TypeScript": "typescript",
-  "Tailwind CSS": "tailwindcss",
-  "Vite": "vitejs",
-  "Node.js": "node.js",
-  "Express": "express",
-  "Supabase": "supabase",
-  "MongoDB": "mongodb",
-  "n8n": "n8n",
-  "OpenAI": "openai",
-  "11 Labs": "elevenlabs",
-  "Stripe": "stripe",
-  "Neon": "neon",
-}
+import { projects, getLogoUrl } from "@/lib/data"
 
 interface FeaturedProjectProps {
   project: typeof projects[0]
@@ -30,14 +12,14 @@ interface FeaturedProjectProps {
 }
 
 function TechLogo({ tech }: { tech: string }) {
-  const logoKey = techLogos[tech]
-  if (!logoKey) return null
+  const logoUrl = getLogoUrl(tech)
+  if (!logoUrl) return null
 
   return (
     <div className="flex flex-col items-center gap-1.5 group/tech">
       <div className="w-10 h-10 rounded-lg bg-white/80 backdrop-blur-sm border border-black/10 flex items-center justify-center p-2 transition-all duration-300 group-hover/tech:border-accent/50 group-hover/tech:shadow-[0_0_20px_rgba(232,50,26,0.15)]">
         <img
-          src={`https://api.svgl.app/svg/${logoKey}`}
+          src={logoUrl}
           alt={tech}
           className="w-full h-full object-contain"
         />
